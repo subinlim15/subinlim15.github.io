@@ -69,10 +69,40 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollObserver.observe(el);
         });
 
-        // TOC Scroll Spy Logic
+        // TOC Scroll Spy Logic & Sidebar Mini Profile Visibility
         const blocks = Array.from(container.querySelectorAll('.profile-card, .profile-info'));
         if (blocks.length > 0) {
+            const introCard = container.querySelector('#introduction');
+            const sidebarProfile = container.querySelector('#sidebar-profile');
+
+            if (sidebarProfile) {
+                sidebarProfile.addEventListener('transitionend', (e) => {
+                    if (e.target === sidebarProfile && e.propertyName === 'grid-template-rows') {
+                        if (sidebarProfile.classList.contains('is-visible')) {
+                            sidebarProfile.classList.add('is-settled');
+                        }
+                    }
+                });
+            }
+
             const handleScroll = () => {
+                // Toggle compact sidebar profile when #introduction scrolls out of view
+                if (introCard && sidebarProfile) {
+                    const introRect = introCard.getBoundingClientRect();
+                    const isProfileActive = introRect.width > 0 || introRect.height > 0;
+                    const shouldShow = isProfileActive && introRect.bottom < 100;
+
+                    if (shouldShow && !sidebarProfile.classList.contains('is-visible')) {
+                        sidebarProfile.classList.add('is-visible');
+                        sidebarProfile.setAttribute('aria-hidden', 'false');
+                    } else if (!shouldShow && sidebarProfile.classList.contains('is-visible')) {
+                        sidebarProfile.classList.remove('is-settled', 'is-visible');
+                        sidebarProfile.setAttribute('aria-hidden', 'true');
+                        const sidebarTooltip = sidebarProfile.querySelector('.email-tooltip.show');
+                        if (sidebarTooltip) sidebarTooltip.classList.remove('show');
+                    }
+                }
+
                 let currentId = null;
                 // Use a fixed offset from the top to determine which section is currently active.
                 // Since our titles have 'scroll-margin-top: 100px;', active sections typically sit right below 100px.
@@ -266,14 +296,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Close email tooltip when clicking outside
+    // Close email tooltips when clicking outside
     document.addEventListener('click', (e) => {
-        const tooltip = document.getElementById('email-tooltip');
-        if (tooltip && tooltip.classList.contains('show')) {
-            if (!e.target.closest('.email-wrapper')) {
+        document.querySelectorAll('.email-tooltip.show').forEach(tooltip => {
+            const wrapper = tooltip.closest('.email-wrapper');
+            if (!wrapper || !wrapper.contains(e.target)) {
                 tooltip.classList.remove('show');
             }
-        }
+        });
     });
 
     // Handle back/forward navigation
