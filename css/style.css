@@ -126,19 +126,14 @@ h6 {
 .logo::before {
     content: '';
     position: absolute;
-    top: -6px;
-    /* Spread upwards */
-    bottom: -6px;
-    /* Spread downwards */
-    left: -12px;
-    /* Spread to the left */
-    right: -12px;
-    /* Spread to the right */
+    top: -6px;    /* Spread upwards */
+    bottom: -6px; /* Spread downwards */
+    left: -12px;  /* Spread to the left */
+    right: -12px; /* Spread to the right */
     z-index: -1;
     border-radius: 50px;
     background: var(--card-bg);
-    backdrop-filter: blur(12px);
-    /* Increased from 8px to restore glass depth and texture */
+    backdrop-filter: blur(12px); /* Increased from 8px to restore glass depth and texture */
     -webkit-backdrop-filter: blur(12px);
     pointer-events: none;
     transition: var(--transition-fast);
