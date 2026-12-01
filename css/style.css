@@ -547,6 +547,42 @@ h6 {
     margin-bottom: 0.8rem;
 }
 
+.profile-toc li:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-top-wrapper {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.toc-top-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    color: var(--secondary-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.toc-top-btn:hover {
+    color: var(--heading-color);
+    transform: translateY(-2px);
+}
+
+.toc-top-btn svg {
+    transition: transform 0.25s ease;
+}
+
+.toc-top-btn:hover svg {
+    transform: translateY(-1px);
+}
+
 .profile-toc a {
     color: var(--secondary-color);
     text-decoration: none;
@@ -599,7 +635,7 @@ ol.cv-list.pub-list li:last-child {
 }
 
 .pub-title {
-    font-size: 0.98rem;
+    font-size: 1.02rem;
     font-weight: 600;
     color: var(--heading-color);
     line-height: 1.45;
@@ -607,7 +643,7 @@ ol.cv-list.pub-list li:last-child {
 }
 
 .pub-authors {
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     color: var(--text-color);
     line-height: 1.5;
     margin-bottom: 0.2rem;
@@ -619,7 +655,7 @@ ol.cv-list.pub-list li:last-child {
 }
 
 .pub-venue {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--secondary-color);
     line-height: 1.5;
 }
@@ -638,6 +674,7 @@ ul.cv-list li,
     position: relative;
     padding-left: 1rem;
     margin-bottom: 0.35rem;
+    font-size: 0.92rem;
     line-height: 1.6;
 }
 
@@ -682,7 +719,8 @@ ul.cv-list li::before,
 
 .timeline-content a.link-tag:hover,
 .cv-list a.link-tag:hover {
-    background: rgba(0, 0, 0, 0.14);
+    background: rgba(96, 125, 155, 0.22);
+    color: #2f4863;
 }
 
 [data-theme='dark'] .timeline-content a.link-tag,
@@ -692,10 +730,12 @@ ul.cv-list li::before,
 
 [data-theme='dark'] .timeline-content a.link-tag:hover,
 [data-theme='dark'] .cv-list a.link-tag:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(130, 160, 195, 0.26);
+    color: #c8daee;
 }
 
 .timeline-section-title {
+    font-size: 1.25rem;
     margin-top: 2.5rem;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--border-color);
@@ -852,7 +892,7 @@ ul.cv-list li::before,
 }
 
 .profile-description {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     line-height: 1.75;
     margin-bottom: 0;
     text-align: left;
@@ -860,7 +900,7 @@ ul.cv-list li::before,
 }
 
 .profile-note {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--secondary-color);
     margin-top: 0.85rem;
     margin-bottom: 0;
@@ -869,7 +909,7 @@ ul.cv-list li::before,
 
 .edu-detail {
     margin-top: 0.4rem;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     line-height: 1.6;
     color: var(--text-color);
 }
@@ -879,30 +919,55 @@ ul.cv-list li::before,
     color: var(--heading-color);
 }
 
-.edu-award {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.5rem;
-    padding: 0.2rem 0.65rem;
-    font-size: 0.84rem;
-    font-weight: 500;
-    color: var(--heading-color);
-    background: rgba(0, 0, 0, 0.045);
-    border-radius: 6px;
-}
-
-[data-theme='dark'] .edu-award {
-    background: rgba(255, 255, 255, 0.07);
-}
-
 .role-subtitle {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-style: italic;
     color: var(--secondary-color);
-    margin-top: -0.3rem;
+    margin-top: -0.25rem;
     margin-bottom: 0.3rem;
     padding-left: 2px;
+}
+
+.profile-interests {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.interests-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--heading-color);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.interests-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.interests-list span {
+    padding: 0.25rem 0.65rem;
+    font-size: 0.84rem;
+    color: var(--heading-color);
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+    .profile-interests {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+    }
 }
 
 .skills {
@@ -957,7 +1022,6 @@ ul.cv-list li::before,
 }
 
 .timeline.timeline-compact .timeline-content h4 {
-    font-size: 1rem;
     margin-bottom: 0.1rem;
 }
 
@@ -976,7 +1040,8 @@ ul.cv-list li::before,
 }
 
 .timeline-content h4 {
-    font-size: 1.1rem;
+    font-size: 1.02rem;
+    line-height: 1.45;
     margin-bottom: 0.2rem;
     color: var(--heading-color);
 }

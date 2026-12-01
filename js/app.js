@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const targetId = scrollBtn.getAttribute('data-scroll');
 
-            if (targetId === 'introduction') {
+            if (targetId === 'introduction' || targetId === 'top') {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
                 const targetEl = document.getElementById(targetId);
