@@ -48,25 +48,34 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --- Single Page Application Routing & View Fetching --- */
     const sections = document.querySelectorAll('.page-section');
     const loadedViews = {};
+    let heroClockInterval = null;
 
-    // If sections are long and scrollable, animate elements when they appear
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
+    const startHeroClock = () => {
+        const updateClock = () => {
+            const clockEl = document.getElementById('hero-clock');
+            if (!clockEl) return;
+            const now = new Date();
+            const dateStr = new Intl.DateTimeFormat('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+            }).format(now);
+            const pad = (n) => String(n).padStart(2, '0');
+            const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+            clockEl.textContent = `${dateStr} · ${timeStr}`;
+        };
+
+        updateClock();
+        if (heroClockInterval) clearInterval(heroClockInterval);
+        heroClockInterval = setInterval(updateClock, 1000);
     };
-
-    const scrollObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
 
     const observeNewElements = (container) => {
         const fadeElements = container.querySelectorAll('.fade-up');
-        fadeElements.forEach(el => {
-            scrollObserver.observe(el);
+        requestAnimationFrame(() => {
+            fadeElements.forEach(el => {
+                el.classList.add('visible');
+            });
         });
 
         // TOC Scroll Spy Logic & Sidebar Mini Profile Visibility
@@ -180,8 +189,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Observe new loaded elements
                     observeNewElements(section);
 
-                    if (targetId === 'main' && typeof window.initParticles === 'function') {
-                        window.initParticles();
+                    if (targetId === 'main') {
+                        startHeroClock();
+                        if (typeof window.initParticles === 'function') {
+                            window.initParticles();
+                        }
                     }
                 }
             } catch (error) {
@@ -197,8 +209,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 elToAnimate.forEach(el => el.classList.add('visible'));
             }, 50);
 
-            if (targetId === 'main' && typeof window.initParticles === 'function') {
-                window.initParticles();
+            if (targetId === 'main') {
+                startHeroClock();
+                if (typeof window.initParticles === 'function') {
+                    window.initParticles();
+                }
             }
         }
     };
@@ -210,13 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const targetSection = document.getElementById(targetId);
         if (!targetSection) return;
-
-        // Reset zoomed bubbles without delay jitter
-        document.querySelectorAll('.gate-btn.zoom-active').forEach(btn => {
-            btn.classList.add('zoom-resetting');
-            btn.classList.remove('zoom-active');
-            setTimeout(() => btn.classList.remove('zoom-resetting'), 50);
-        });
 
         // Simply hide old, show new
         sections.forEach(sec => sec.classList.remove('active'));
@@ -238,8 +246,8 @@ document.addEventListener('DOMContentLoaded', () => {
             window.stopCloudChamber();
         }
 
-        // Handle personal page specific cosmic ray background
-        if (targetId === 'personal') {
+        // Handle research page specific cosmic ray background
+        if (targetId === 'research') {
             if (typeof window.initCosmicRay === 'function') {
                 window.initCosmicRay();
             }
@@ -257,26 +265,12 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const targetId = link.getAttribute('data-target');
 
-            if (link.classList.contains('gate-btn')) {
-                if (link.classList.contains('zoom-active')) return;
-                link.classList.add('zoom-active');
-
-                // Wait shortly for button to slightly expand before changing page
-                setTimeout(() => {
-                    const newUrl = `#${targetId}`;
-                    if (window.location.hash !== newUrl) {
-                        window.history.pushState({ section: targetId }, '', newUrl);
-                    }
-                    navigateTo(targetId);
-                }, 200);
-            } else {
-                // Push state to history
-                const newUrl = `#${targetId}`;
-                if (window.location.hash !== newUrl) {
-                    window.history.pushState({ section: targetId }, '', newUrl);
-                }
-                navigateTo(targetId);
+            // Push state to history
+            const newUrl = `#${targetId}`;
+            if (window.location.hash !== newUrl) {
+                window.history.pushState({ section: targetId }, '', newUrl);
             }
+            navigateTo(targetId);
         }
 
         // Handle Table of Contents (TOC) smooth scrolling

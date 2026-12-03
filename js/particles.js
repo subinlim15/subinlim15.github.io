@@ -95,8 +95,12 @@ window.initParticles = () => {
             this.thickness = Math.random() > 0.8 ? 2.5 : 1; // Some high energy jets
         }
 
-        update() {
-            this.angle += this.curvature;
+        update(cx, cy, maxRadius) {
+            // Apply magnetic bending only inside the detector radius; straight-line motion outside
+            const distFromCenter = Math.hypot(this.x - cx, this.y - cy);
+            if (distFromCenter <= maxRadius) {
+                this.angle += this.curvature;
+            }
             this.x += Math.cos(this.angle) * this.momentum;
             this.y += Math.sin(this.angle) * this.momentum;
             this.history.push({ x: this.x, y: this.y });
@@ -183,31 +187,6 @@ window.initParticles = () => {
         // Draw CMS/ATLAS Detector outline
         drawDetector(ctx, cx, cy, maxRadius, colors);
 
-        // Position Gates dynamically exactly on detector borders
-        const gates = document.querySelectorAll('.gate-btn');
-        if (gates.length > 0) {
-            gates.forEach(gate => {
-                let angleDeg = parseFloat(gate.getAttribute('data-angle'));
-
-                // On mobile, squeeze bottom bubbles inward to form a vertically elongated isosceles triangle
-                if (width < 768) {
-                    if (angleDeg === 150) angleDeg = 135;
-                    if (angleDeg === 30) angleDeg = 45;
-                }
-
-                // Pull bubbles slightly inward towards the center
-                const paddingRadius = maxRadius - 20;
-                const angleRad = angleDeg * Math.PI / 180;
-
-                // Position calculations based on canvas center
-                const gx = cx + Math.cos(angleRad) * paddingRadius;
-                const gy = cy + Math.sin(angleRad) * paddingRadius;
-
-                gate.style.left = `${gx}px`;
-                gate.style.top = `${gy}px`;
-            });
-        }
-
         if (state === 'BEAM') {
             // Speed of the approaching beams - adaptive pixel velocity
             const beamSpeedPx = Math.max(10, width * 0.009);
@@ -285,7 +264,7 @@ window.initParticles = () => {
 
             for (let t of eventTracks) {
                 if (t.life > 0) {
-                    t.update();
+                    t.update(cx, cy, maxRadius);
                     t.draw(ctx, colors);
                     alive = true;
                 }
@@ -293,7 +272,7 @@ window.initParticles = () => {
 
             if (!alive) {
                 state = 'COOLDOWN';
-                cooldownTimer = 120; // frame delay before next beam injection
+                cooldownTimer = 420; // frame delay before next beam injection (~half collision frequency)
             }
 
         } else if (state === 'COOLDOWN') {

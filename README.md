@@ -4,8 +4,8 @@ A simple, modern, and minimalist single-page portfolio website built for GitHub 
 
 ## 🚀 Features
 
-- **Single Page Application (SPA) Routing:** Asynchronously fetches and loads page views (`Main`, `Profile`, `Study`, `Personal`) using `fetch()` without full page reloads.
-- **Particle Detector Navigation:** Innovative circular UI navigation gates dynamically pinned to a real-time particle collision simulation via `js/particles.js`.
+- **Single Page Application (SPA) Routing:** Asynchronously fetches and loads page views (`Main`, `Profile`, `Research`) using `fetch()` without full page reloads.
+- **Physics-Inspired Canvas Backgrounds:** Real-time particle collision (`particles.js`), cloud chamber (`cloud_chamber.js`), and cosmic ray (`cosmic_ray.js`) animations tailored to each section.
 - **Dark/Light Mode Toggle:** A built-in theme toggle that remembers user preference using `localStorage`.
 - **Minimalist Aesthetic:** Clean, soft-bordered layout prioritizing content over flashy colors.
 - **Typography:** Uses the [Pretendard Variable](https://github.com/orioncactus/pretendard) font for high-quality, readable typography.
@@ -14,17 +14,20 @@ A simple, modern, and minimalist single-page portfolio website built for GitHub 
 
 ```text
 .
-├── index.html        # Main HTML layout shell
+├── index.html          # Main HTML layout shell
 ├── css/
-│   └── style.css     # CSS Variables, theming, and responsive styles
+│   └── style.css       # CSS Variables, theming, and responsive styles
 ├── js/
-│   ├── app.js        # Logic for view fetching, routing, and theme toggling
-│   └── particles.js  # Canvas animation for particle collisions and gate positioning
-└── views/            # Individual HTML partials for each page section
+│   ├── app.js          # Logic for view fetching, routing, scroll spy, and theme toggling
+│   ├── particles.js    # Canvas animation for detector particle collisions (Main)
+│   ├── cloud_chamber.js # Canvas animation for cloud chamber tracks (Profile)
+│   └── cosmic_ray.js   # Canvas animation for cosmic ray showers (Research)
+├── images/             # Physics figures for research highlights
+├── src/                # Thesis PDFs
+└── views/              # Individual HTML partials for each page section
     ├── main.html
     ├── profile.html
-    ├── study.html
-    └── personal.html
+    └── research.html
 ```
 
 ## 🛠️ Future Improvements
