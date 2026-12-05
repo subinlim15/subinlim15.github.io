@@ -1,0 +1,202 @@
+<canvas id="dune-lartpc-canvas"
+    style="position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1; opacity:0.55; pointer-events:none;"></canvas>
+<div class="container" style="position:relative; z-index:1;">
+    <div class="back-link-wrapper" style="margin-bottom: 2rem;">
+        <a href="#main" data-target="main" class="btn-text">← Back to Main</a>
+    </div>
+    <h2 class="section-title">Personal</h2>
+
+    <div class="personal-layout">
+        <!-- Top: Calendar -->
+        <section class="personal-calendar-card glass-card fade-up" id="personal-calendar">
+            <div class="calendar-header">
+                <h3 class="calendar-month-label" id="calendar-month-label"></h3>
+                <div class="calendar-controls">
+                    <button type="button" class="calendar-btn" data-cal-action="prev" aria-label="Previous month"
+                        title="Previous month">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" class="calendar-btn calendar-today-btn"
+                        data-cal-action="today">Today</button>
+                    <button type="button" class="calendar-btn" data-cal-action="next" aria-label="Next month"
+                        title="Next month">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="calendar-weekdays">
+                <span class="sun">Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span class="sat">Sat</span>
+            </div>
+            <div class="calendar-days" id="calendar-days"></div>
+        </section>
+
+        <!-- Bottom: Useful Links -->
+        <section class="personal-links-card glass-card fade-up delay-1">
+            <h3 class="timeline-section-title" style="margin-top: 0;">Useful Links</h3>
+
+            <div class="useful-links-groups">
+                <div class="useful-links-group">
+                    <h4 class="useful-links-category">Experiments &amp; Laboratories</h4>
+                    <div class="useful-links-grid">
+                        <a href="https://home.cern/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/cern.png" alt="CERN logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">CERN</span>
+                                <span class="useful-link-desc">European Organization for Nuclear Research</span>
+                            </span>
+                        </a>
+                        <a href="https://www.fnal.gov/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/fermilab.png" alt="Fermilab logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">Fermilab</span>
+                                <span class="useful-link-desc">Fermi National Accelerator Laboratory</span>
+                            </span>
+                        </a>
+                        <a href="https://cms.cern/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/cms.png?v=2" alt="CMS Experiment logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">CMS Experiment</span>
+                                <span class="useful-link-desc">Compact Muon Solenoid at the LHC</span>
+                            </span>
+                        </a>
+                        <a href="https://sbn-nd.fnal.gov/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/fermilab.png" alt="SBND logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">SBND</span>
+                                <span class="useful-link-desc">Short-Baseline Near Detector at Fermilab</span>
+                            </span>
+                        </a>
+                        <a href="https://www.dunescience.org/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/fermilab.png" alt="DUNE logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">DUNE / ProtoDUNE</span>
+                                <span class="useful-link-desc">Deep Underground Neutrino Experiment</span>
+                            </span>
+                        </a>
+                        <a href="https://cds.cern.ch/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/cern.png" alt="CERN Document Server logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">CERN Document Server</span>
+                                <span class="useful-link-desc">CMS notes, papers, and technical reports</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="useful-links-group">
+                    <h4 class="useful-links-category">Physics &amp; Literature</h4>
+                    <div class="useful-links-grid">
+                        <a href="https://inspirehep.net/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo useful-link-logo-inspire">
+                                <svg width="20" height="20" aria-hidden="true">
+                                    <use href="#icon-inspire" />
+                                </svg>
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">INSPIRE-HEP</span>
+                                <span class="useful-link-desc">High-energy physics literature database</span>
+                            </span>
+                        </a>
+                        <a href="https://arxiv.org/list/hep-ex/recent" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/arxiv.png" alt="arXiv logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">arXiv (hep-ex)</span>
+                                <span class="useful-link-desc">Recent experimental HEP preprints</span>
+                            </span>
+                        </a>
+                        <a href="https://pdg.lbl.gov/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/pdg.png" alt="PDG logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">PDG</span>
+                                <span class="useful-link-desc">Particle Data Group review &amp; tables</span>
+                            </span>
+                        </a>
+                        <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/scholar.png" alt="Google Scholar logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">Google Scholar</span>
+                                <span class="useful-link-desc">Academic papers and citation search</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="useful-links-group">
+                    <h4 class="useful-links-category">Tools &amp; References</h4>
+                    <div class="useful-links-grid">
+                        <a href="https://root.cern/doc/master/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/root.png" alt="ROOT logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">ROOT Reference</span>
+                                <span class="useful-link-desc">CERN ROOT data analysis documentation</span>
+                            </span>
+                        </a>
+                        <a href="https://www.overleaf.com/" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/overleaf.png" alt="Overleaf logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">Overleaf</span>
+                                <span class="useful-link-desc">Collaborative LaTeX editor</span>
+                            </span>
+                        </a>
+                        <a href="https://github.com/subinlim15" target="_blank" rel="noopener noreferrer"
+                            class="useful-link-item">
+                            <span class="useful-link-logo">
+                                <img src="./images/logos/github.png" alt="GitHub logo" loading="lazy">
+                            </span>
+                            <span class="useful-link-text">
+                                <span class="useful-link-title">GitHub</span>
+                                <span class="useful-link-desc">Code repositories and projects</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

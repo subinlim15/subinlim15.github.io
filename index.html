@@ -9,7 +9,7 @@
         content="Subin Lim's personal portfolio website showcasing profile and experimental particle physics research.">
     <link rel="stylesheet" as="style" crossorigin
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-    <link rel="stylesheet" href="./css/style.css?v=38">
+    <link rel="stylesheet" href="./css/style.css?v=42">
 </head>
 
 <body>
@@ -45,6 +45,7 @@
                 <ul class="nav-links">
                     <li><a href="#profile" data-target="profile">Profile</a></li>
                     <li><a href="#research" data-target="research">Research</a></li>
+                    <li><a href="#personal" data-target="personal">Personal</a></li>
                 </ul>
                 <div class="nav-controls">
                     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
@@ -83,6 +84,10 @@
                             <span class="bg-info bg-info-research">The background animation shows the trajectories of
                                 cosmic rays. Incoming high-energy cosmic rays from the top of the atmosphere decay into
                                 low-energy particles traveling down to the ground.</span>
+                            <span class="bg-info bg-info-personal">The background animation illustrates the BNB / SBND
+                                (DUNE prototype) neutrino experiment: an 8 GeV proton beam strikes a Beryllium target to
+                                produce neutrinos that interact inside a cubic LArTPC, creating muon and proton tracks,
+                                scintillation light, and ionization electrons drifting from cathode to anode.</span>
                         </div>
                     </div>
                     <div class="hamburger">
@@ -104,6 +109,9 @@
 
             <!-- Research Section -->
             <section id="research" class="page-section" data-view="research"></section>
+
+            <!-- Personal Section -->
+            <section id="personal" class="page-section" data-view="personal"></section>
         </main>
 
         <footer>
@@ -118,10 +126,11 @@
     </div>
 
 
-    <script src="./js/app.js?v=10"></script>
-    <script src="./js/particles.js?v=7"></script>
-    <script src="./js/cloud_chamber.js?v=6"></script>
-    <script src="./js/cosmic_ray.js?v=2"></script>
+    <script src="./js/app.js?v=14"></script>
+    <script src="./js/particles.js?v=8"></script>
+    <script src="./js/cloud_chamber.js?v=7"></script>
+    <script src="./js/cosmic_ray.js?v=3"></script>
+    <script src="./js/dune_lartpc.js?v=9"></script>
 </body>
 
 </html>

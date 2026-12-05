@@ -49,25 +49,104 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('.page-section');
     const loadedViews = {};
     let heroClockInterval = null;
+    const dateFormatter = new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+    });
+    const weekdayFormatter = new Intl.DateTimeFormat('en-US', {
+        weekday: 'long'
+    });
+
+    const stopHeroClock = () => {
+        if (heroClockInterval) {
+            clearInterval(heroClockInterval);
+            heroClockInterval = null;
+        }
+    };
 
     const startHeroClock = () => {
-        const updateClock = () => {
-            const clockEl = document.getElementById('hero-clock');
-            if (!clockEl) return;
+        const clockEl = document.getElementById('hero-clock');
+        if (!clockEl) return;
+
+        // Build reusable DOM nodes once to avoid DOM churn
+        if (!clockEl.dataset.initialized) {
+            clockEl.innerHTML =
+                '<span class="clock-date"></span>' +
+                '<span class="clock-sep" aria-hidden="true">·</span>' +
+                '<span class="clock-weekday"></span>' +
+                '<span class="clock-sep" aria-hidden="true">·</span>' +
+                '<span class="clock-time">' +
+                '<span class="clock-digit clock-digit-major"><span class="digit-curr"></span><span class="digit-next"></span></span>' +
+                '<span class="clock-digit clock-digit-major"><span class="digit-curr"></span><span class="digit-next"></span></span>' +
+                '<span class="clock-colon">:</span>' +
+                '<span class="clock-digit clock-digit-major"><span class="digit-curr"></span><span class="digit-next"></span></span>' +
+                '<span class="clock-digit clock-digit-major"><span class="digit-curr"></span><span class="digit-next"></span></span>' +
+                '<span class="clock-colon">:</span>' +
+                '<span class="clock-digit"><span class="digit-curr"></span><span class="digit-next"></span></span>' +
+                '<span class="clock-digit"><span class="digit-curr"></span><span class="digit-next"></span></span>' +
+                '</span>';
+            clockEl.dataset.initialized = '1';
+        }
+
+        const dateEl = clockEl.querySelector('.clock-date');
+        const weekdayEl = clockEl.querySelector('.clock-weekday');
+        const digitSlots = clockEl.querySelectorAll('.clock-digit');
+        let prevDate = '';
+        let prevWeekday = '';
+        let prevDigits = '';
+
+        const updateClock = (animate) => {
+            if (document.hidden) return;
             const now = new Date();
-            const dateStr = new Intl.DateTimeFormat('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-            }).format(now);
-            const pad = (n) => String(n).padStart(2, '0');
-            const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-            clockEl.textContent = `${dateStr} · ${timeStr}`;
+            const dateStr = dateFormatter.format(now);
+            if (dateStr !== prevDate) {
+                dateEl.textContent = dateStr;
+                prevDate = dateStr;
+            }
+            const weekdayStr = weekdayFormatter.format(now);
+            if (weekdayStr !== prevWeekday) {
+                weekdayEl.textContent = weekdayStr;
+                prevWeekday = weekdayStr;
+            }
+
+            const pad = (n) => (n < 10 ? '0' + n : '' + n);
+            const digits = pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+
+            for (let i = 0; i < 6; i++) {
+                const ch = digits[i];
+                if (ch === prevDigits[i]) continue;
+
+                const slot = digitSlots[i];
+                const curr = slot.firstElementChild;
+                const next = slot.lastElementChild;
+                const isMajor = i < 4; // hour or minute digit
+                const durationMs = isMajor ? 580 : 340;
+
+                if (!animate || !prevDigits) {
+                    slot.classList.remove('rolling');
+                    curr.textContent = ch;
+                    next.textContent = ch;
+                } else {
+                    if (slot._rollTimer) clearTimeout(slot._rollTimer);
+                    slot.classList.remove('rolling');
+                    next.textContent = ch;
+                    // Force reflow once only on changed digit(s) to start smooth roll
+                    void slot.offsetHeight;
+                    slot.classList.add('rolling');
+                    slot._rollTimer = setTimeout(() => {
+                        curr.textContent = ch;
+                        slot.classList.remove('rolling');
+                        slot._rollTimer = null;
+                    }, durationMs);
+                }
+            }
+            prevDigits = digits;
         };
 
-        updateClock();
-        if (heroClockInterval) clearInterval(heroClockInterval);
-        heroClockInterval = setInterval(updateClock, 1000);
+        stopHeroClock();
+        updateClock(false);
+        heroClockInterval = setInterval(() => updateClock(true), 1000);
     };
 
     const observeNewElements = (container) => {
@@ -77,6 +156,79 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.classList.add('visible');
             });
         });
+
+        // Personal Page Monthly Calendar
+        const calendarEl = container.querySelector('#personal-calendar');
+        if (calendarEl) {
+            const monthLabelEl = calendarEl.querySelector('#calendar-month-label');
+            const daysEl = calendarEl.querySelector('#calendar-days');
+            const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+            const today = new Date();
+            let viewYear = today.getFullYear();
+            let viewMonth = today.getMonth();
+
+            const renderCalendar = () => {
+                const now = new Date();
+                const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
+                const startWeekday = firstDayOfMonth.getDay();
+                const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+                const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+                monthLabelEl.textContent = monthFormatter.format(firstDayOfMonth);
+
+                const frag = document.createDocumentFragment();
+                const totalCells = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
+
+                for (let i = 0; i < totalCells; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'calendar-day';
+                    const col = i % 7;
+                    if (col === 0) cell.classList.add('sun');
+                    if (col === 6) cell.classList.add('sat');
+
+                    const dayNum = i - startWeekday + 1;
+                    if (dayNum <= 0) {
+                        cell.textContent = daysInPrevMonth + dayNum;
+                        cell.classList.add('other-month');
+                    } else if (dayNum > daysInMonth) {
+                        cell.textContent = dayNum - daysInMonth;
+                        cell.classList.add('other-month');
+                    } else {
+                        cell.textContent = dayNum;
+                        if (
+                            viewYear === now.getFullYear() &&
+                            viewMonth === now.getMonth() &&
+                            dayNum === now.getDate()
+                        ) {
+                            cell.classList.add('is-today');
+                        }
+                    }
+                    frag.appendChild(cell);
+                }
+
+                daysEl.replaceChildren(frag);
+            };
+
+            calendarEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-cal-action]');
+                if (!btn) return;
+                const action = btn.getAttribute('data-cal-action');
+                if (action === 'prev') {
+                    viewMonth--;
+                    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+                } else if (action === 'next') {
+                    viewMonth++;
+                    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                } else if (action === 'today') {
+                    const now = new Date();
+                    viewYear = now.getFullYear();
+                    viewMonth = now.getMonth();
+                }
+                renderCalendar();
+            });
+
+            renderCalendar();
+        }
 
         // TOC Scroll Spy Logic & Sidebar Mini Profile Visibility
         const blocks = Array.from(container.querySelectorAll('.profile-card, .profile-info'));
@@ -188,13 +340,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     loadedViews[targetId] = true;
                     // Observe new loaded elements
                     observeNewElements(section);
-
-                    if (targetId === 'main') {
-                        startHeroClock();
-                        if (typeof window.initParticles === 'function') {
-                            window.initParticles();
-                        }
-                    }
                 }
             } catch (error) {
                 console.error(`Error loading view ${targetId}:`, error);
@@ -208,13 +353,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const elToAnimate = section.querySelectorAll('.fade-up');
                 elToAnimate.forEach(el => el.classList.add('visible'));
             }, 50);
-
-            if (targetId === 'main') {
-                startHeroClock();
-                if (typeof window.initParticles === 'function') {
-                    window.initParticles();
-                }
-            }
         }
     };
 
@@ -239,6 +377,19 @@ document.addEventListener('DOMContentLoaded', () => {
             targetBgInfo.classList.add('active');
         }
 
+        // Handle main page specific particle detector & clock lifecycle
+        if (targetId === 'main') {
+            startHeroClock();
+            if (typeof window.initParticles === 'function') {
+                window.initParticles();
+            }
+        } else {
+            stopHeroClock();
+            if (typeof window.stopParticles === 'function') {
+                window.stopParticles();
+            }
+        }
+
         // Handle profile specific background animation
         if (targetId === 'profile' && typeof window.initCloudChamber === 'function') {
             window.initCloudChamber();
@@ -254,6 +405,17 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             if (typeof window.stopCosmicRay === 'function') {
                 window.stopCosmicRay();
+            }
+        }
+
+        // Handle personal page specific DUNE / SBND LArTPC background
+        if (targetId === 'personal') {
+            if (typeof window.initDuneLArTPC === 'function') {
+                window.initDuneLArTPC();
+            }
+        } else {
+            if (typeof window.stopDuneLArTPC === 'function') {
+                window.stopDuneLArTPC();
             }
         }
     };
